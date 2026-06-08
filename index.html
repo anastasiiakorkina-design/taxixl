@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taxi XL · Transfer · Removals — London / UK / EU</title>
+<meta name="description" content="24/7 Taxi XL, Transfer and Removals service in London, UK and EU. Large XL vehicle 14m³ / 4.3m. Call +447724638140">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0d0d0d;
+    --dark: #141414;
+    --card: #1a1a1a;
+    --amber: #f5b800;
+    --amber-glow: rgba(245,184,0,0.12);
+    --amber-glow2: rgba(245,184,0,0.06);
+    --white: #f5f5f5;
+    --muted: #777777;
+    --border: rgba(255,255,255,0.07);
+    --border-amber: rgba(245,184,0,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 68px;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .nav-logo .logo-mark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--amber);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .nav-logo .logo-city {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .lang-toggle {
+    display: flex;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-toggle button {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 6px 10px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-toggle button.active {
+    background: var(--amber);
+    color: var(--black);
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--amber);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 100px 40px 60px;
+    background: var(--black);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Animated diagonal speed lines */
+  .speed-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245,184,0,0.18), transparent);
+    transform-origin: left center;
+    animation: speedLine 3.5s linear infinite;
+    opacity: 0;
+  }
+  .speed-line:nth-child(1)  { top: 12%; width: 60%; left: -60%; transform: rotate(-8deg); animation-delay: 0s;    animation-duration: 3.2s; }
+  .speed-line:nth-child(2)  { top: 22%; width: 45%; left: -45%; transform: rotate(-8deg); animation-delay: 0.6s;  animation-duration: 2.8s; }
+  .speed-line:nth-child(3)  { top: 34%; width: 70%; left: -70%; transform: rotate(-8deg); animation-delay: 1.2s;  animation-duration: 3.5s; }
+  .speed-line:nth-child(4)  { top: 45%; width: 50%; left: -50%; transform: rotate(-8deg); animation-delay: 0.3s;  animation-duration: 3.0s; }
+  .speed-line:nth-child(5)  { top: 57%; width: 65%; left: -65%; transform: rotate(-8deg); animation-delay: 0.9s;  animation-duration: 3.8s; }
+  .speed-line:nth-child(6)  { top: 68%; width: 40%; left: -40%; transform: rotate(-8deg); animation-delay: 1.5s;  animation-duration: 2.6s; }
+  .speed-line:nth-child(7)  { top: 78%; width: 55%; left: -55%; transform: rotate(-8deg); animation-delay: 0.4s;  animation-duration: 3.3s; }
+  .speed-line:nth-child(8)  { top: 88%; width: 48%; left: -48%; transform: rotate(-8deg); animation-delay: 1.8s;  animation-duration: 2.9s; }
+  .speed-line:nth-child(9)  { top: 8%;  width: 35%; left: -35%; transform: rotate(-8deg); animation-delay: 2.1s;  animation-duration: 3.1s; }
+  .speed-line:nth-child(10) { top: 95%; width: 60%; left: -60%; transform: rotate(-8deg); animation-delay: 0.7s;  animation-duration: 3.6s; }
+
+  @keyframes speedLine {
+    0%   { left: -70%; opacity: 0; }
+    5%   { opacity: 1; }
+    90%  { opacity: 0.7; }
+    100% { left: 110%; opacity: 0; }
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(245,184,0,0.07) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--amber-glow);
+    border: 1px solid var(--border-amber);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--amber);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-heading .accent { color: var(--amber); }
+  .hero-heading .line-2 {
+    display: block;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    color: rgba(245,245,245,0.55);
+    letter-spacing: 0.08em;
+  }
+  .hero-heading .line-3 {
+    display: block;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    color: rgba(245,245,245,0.55);
+    letter-spacing: 0.08em;
+  }
+
+  .hero-spec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    margin: 24px 0 36px;
+  }
+  .hero-spec-badge span { color: var(--amber); }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--amber);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 0 32px rgba(245,184,0,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 48px rgba(245,184,0,0.45);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.04);
+    transform: translateY(-2px);
+  }
+  .btn-ghost .wa-icon {
+    width: 18px; height: 18px;
+    fill: #25D366;
+  }
+
+  .hero-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-top: 56px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stat-pill:first-child { border-radius: 8px 0 0 8px; }
+  .stat-pill:last-child  { border-radius: 0 8px 8px 0; }
+  .stat-pill + .stat-pill { border-left: none; }
+  .stat-pill .stat-icon { font-size: 1rem; }
+  .stat-pill strong { color: var(--white); }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 96px 40px; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .section-header { margin-bottom: 56px; }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--dark); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 44px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    border: 1px solid var(--border);
+  }
+  .service-card:hover { background: #1f1f1f; }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--amber);
+    transition: height 0.35s ease;
+  }
+  .service-card:hover::before { height: 100%; }
+
+  .service-icon {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.45rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+
+  .service-sub {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 14px;
+  }
+
+  .service-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--amber-glow);
+    border: 1px solid var(--border-amber);
+    color: var(--amber);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+  }
+
+  /* ─── VEHICLE ─── */
+  #vehicle { background: var(--black); }
+
+  .vehicle-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .vehicle-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .spec-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 20px;
+    transition: border-color 0.25s;
+  }
+  .spec-item:hover { border-color: var(--border-amber); }
+
+  .spec-icon { font-size: 1.5rem; margin-bottom: 10px; display: block; }
+  .spec-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .spec-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Van SVG illustration */
+  .van-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .van-svg-wrap {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+  }
+  .van-svg-wrap svg { width: 100%; height: auto; }
+  .van-glow-ring {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,184,0,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* ─── COVERAGE ─── */
+  #coverage { background: var(--dark); }
+
+  .coverage-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .coverage-map {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .coverage-map::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(245,184,0,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .map-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .map-route {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .map-city {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+  }
+
+  .map-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--amber);
+    flex-shrink: 0;
+    box-shadow: 0 0 10px rgba(245,184,0,0.5);
+  }
+  .map-dot.muted {
+    background: transparent;
+    border: 2px solid var(--border);
+    box-shadow: none;
+  }
+
+  .map-city-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+  }
+  .map-city-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .map-city-flag { font-size: 1rem; }
+
+  .map-line {
+    width: 2px;
+    height: 22px;
+    background: linear-gradient(to bottom, var(--amber), rgba(245,184,0,0.1));
+    margin-left: 5px;
+  }
+
+  .coverage-list { margin-top: 40px; }
+  .coverage-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .coverage-item:last-child { border-bottom: none; }
+  .coverage-check {
+    color: var(--amber);
+    font-size: 1rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .coverage-text strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+  .coverage-text span { font-size: 0.88rem; color: var(--muted); }
+
+  /* ─── BOOK / CONTACT ─── */
+  #book { background: var(--black); }
+
+  .book-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 72px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .book-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center top, rgba(245,184,0,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .book-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  }
+
+  .book-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 16px;
+  }
+
+  .book-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .book-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .book-phone {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--amber);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 32px;
+    transition: opacity 0.2s;
+  }
+  .book-phone:hover { opacity: 0.8; }
+
+  .book-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .trust-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .trust-badge .check { color: #4ade80; font-size: 0.9rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 48px 40px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .footer-logo .logo-mark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--amber);
+    letter-spacing: 0.04em;
+  }
+  .footer-logo .logo-city {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .footer-info {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .footer-info a {
+    color: var(--amber);
+    text-decoration: none;
+  }
+  .footer-info a:hover { text-decoration: underline; }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: #444;
+    text-align: right;
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: rgba(13,13,13,0.98);
+      backdrop-filter: blur(16px);
+      padding: 24px;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      z-index: 99;
+    }
+    .nav-links.open a { font-size: 1.1rem; padding: 10px 0; }
+    .hamburger { display: flex; }
+    .nav-cta { display: none; }
+    .lang-toggle { margin-right: 4px; }
+
+    #hero { padding: 100px 20px 48px; }
+    section { padding: 72px 20px; }
+
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    .vehicle-inner { grid-template-columns: 1fr; gap: 40px; }
+    .coverage-inner { grid-template-columns: 1fr; gap: 40px; }
+
+    .hero-stats { flex-direction: column; gap: 2px; }
+    .stat-pill { border-radius: 0; width: 100%; justify-content: center; }
+    .stat-pill:first-child { border-radius: 8px 8px 0 0; }
+    .stat-pill:last-child  { border-radius: 0 0 8px 8px; }
+    .stat-pill + .stat-pill { border-left: 1px solid var(--border); border-top: none; }
+
+    .book-card { padding: 48px 28px; }
+
+    .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+    .footer-copy { text-align: center; }
+
+    .vehicle-specs { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-actions { flex-direction: column; width: 100%; }
+    .hero-actions .btn-primary,
+    .hero-actions .btn-ghost { width: 100%; justify-content: center; }
+    .trust-badges { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <span class="logo-mark">🚕 TAXI XL</span>
+    <span class="logo-city">London</span>
+  </a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#services" data-i18n="nav_services">Services</a></li>
+    <li><a href="#coverage" data-i18n="nav_coverage">Coverage</a></li>
+    <li><a href="#book"     data-i18n="nav_book">Book</a></li>
+    <li><a href="#book"     data-i18n="nav_contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-ua"                onclick="setLang('ua')">UA</button>
+    </div>
+    <a href="tel:+447724638140" class="nav-cta">📞 <span data-i18n="nav_cta">Call Now</span></a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="speed-line"></div>
+    <div class="speed-line"></div>
+    <div class="speed-line"></div>
+    <div class="speed-line"></div>
+    <div class="speed-line"></div>
+    <div class="speed-line"></div>
+    <div class="speed-line"></div>
+    <div class="speed-line"></div>
+    <div class="speed-line"></div>
+    <div class="speed-line"></div>
+    <div class="hero-glow"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="dot"></div>
+      <span data-i18n="hero_badge">24/7 · London · UK · EU</span>
+    </div>
+
+    <h1 class="hero-heading">
+      <span class="accent">TAXI XL</span>
+      <span class="line-2" data-i18n="hero_h2">TRANSFER</span>
+      <span class="line-3" data-i18n="hero_h3">REMOVALS</span>
+    </h1>
+
+    <div class="hero-spec-badge">
+      🚕 <span data-i18n="hero_spec_vol">14 m³</span> · <span data-i18n="hero_spec_len">4.3 m length</span>
+    </div>
+
+    <div class="hero-actions">
+      <a href="tel:+447724638140" class="btn-primary">📞 +44 7724 638 140</a>
+      <a href="https://wa.me/447724638140" class="btn-ghost" target="_blank" rel="noopener">
+        <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <span class="stat-icon">🕐</span>
+        <strong data-i18n="stat_1">24/7 Availability</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-icon">🗺️</span>
+        <strong data-i18n="stat_2">London / UK / EU</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-icon">🚕</span>
+        <strong data-i18n="stat_3">XL Vehicle 14m³</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label" data-i18n="services_label">What We Do</p>
+      <h2 class="section-title" data-i18n="services_title">Our Services</h2>
+      <p class="section-sub" data-i18n="services_sub">Professional transport solutions — from airport transfers to full cargo removals across UK & EU.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Card 1 -->
+      <div class="service-card">
+        <span class="service-icon">🚕</span>
+        <div class="service-sub" data-i18n="s1_sub">Transfer & Taxi XL</div>
+        <h3 class="service-title" data-i18n="s1_title">Airport · City · Long Distance</h3>
+        <p class="service-desc" data-i18n="s1_desc">Comfortable XL taxi for airport runs, city transfers and long-distance routes across the UK. Fixed prices, meet & greet, 24/7 availability.</p>
+        <span class="service-tag" data-i18n="s1_tag">Available 24/7</span>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card">
+        <span class="service-icon">📦</span>
+        <div class="service-sub" data-i18n="s2_sub">Перевезення особистих речей</div>
+        <h3 class="service-title" data-i18n="s2_title">Personal Items Transport</h3>
+        <p class="service-desc" data-i18n="s2_desc">Safe and careful transportation of personal belongings — furniture, luggage, household items. Our XL vehicle fits everything you need to move.</p>
+        <span class="service-tag" data-i18n="s2_tag">14 m³ Capacity</span>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card">
+        <span class="service-icon">🚛</span>
+        <div class="service-sub" data-i18n="s3_sub">Вантажні перевезення</div>
+        <h3 class="service-title" data-i18n="s3_title">Cargo Removals UK & EU</h3>
+        <p class="service-desc" data-i18n="s3_desc">Full cargo transport with our 14m³ / 4.3m vehicle. Domestic UK removals and European routes — London to Warsaw, Paris, Kyiv and beyond.</p>
+        <span class="service-tag" data-i18n="s3_tag">4.3 m · 14 m³</span>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="service-card">
+        <span class="service-icon">🧑‍✈️</span>
+        <div class="service-sub" data-i18n="s4_sub">Послуги водія</div>
+        <h3 class="service-title" data-i18n="s4_title">Driver Hire Service</h3>
+        <p class="service-desc" data-i18n="s4_desc">Experienced bilingual driver available for hire — business trips, personal errands, courier runs or dedicated day hire across London and UK.</p>
+        <span class="service-tag" data-i18n="s4_tag">UK / EU Licensed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VEHICLE ═══ -->
+<section id="vehicle">
+  <div class="container">
+    <div class="vehicle-inner">
+      <div>
+        <p class="section-label" data-i18n="vehicle_label">Our Fleet</p>
+        <h2 class="section-title" data-i18n="vehicle_title">XL Vehicle<br>Specifications</h2>
+        <p class="section-sub" data-i18n="vehicle_sub">A powerful, spacious vehicle engineered for both comfortable passenger transport and heavy-duty cargo removals.</p>
+
+        <div class="vehicle-specs">
+          <div class="spec-item">
+            <span class="spec-icon">📐</span>
+            <div class="spec-value">14 m³</div>
+            <div class="spec-label" data-i18n="spec_vol">Cargo Volume</div>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon">📏</span>
+            <div class="spec-value">4.3 m</div>
+            <div class="spec-label" data-i18n="spec_len">Load Length</div>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon">🇬🇧</span>
+            <div class="spec-value" style="font-size:1.1rem;" data-i18n="spec_uk">London / UK</div>
+            <div class="spec-label" data-i18n="spec_uk_sub">Full UK Coverage</div>
+          </div>
+          <div class="spec-item">
+            <span class="spec-icon">🇪🇺</span>
+            <div class="spec-value" style="font-size:1.1rem;" data-i18n="spec_eu">EU Routes</div>
+            <div class="spec-label" data-i18n="spec_eu_sub">European Deliveries</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="van-visual">
+        <div class="van-glow-ring"></div>
+        <div class="van-svg-wrap">
+          <!-- Stylised cargo van SVG -->
+          <svg viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="XL Cargo Van">
+            <!-- Shadow -->
+            <ellipse cx="260" cy="248" rx="220" ry="12" fill="rgba(0,0,0,0.5)"/>
+            <!-- Body -->
+            <rect x="20" y="80" width="420" height="148" rx="10" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="2"/>
+            <!-- Cab -->
+            <path d="M380 80 L440 80 Q460 80 468 98 L480 140 L480 228 L380 228 Z" fill="#1e1e1e" stroke="#2a2a2a" stroke-width="2"/>
+            <!-- Windscreen -->
+            <path d="M390 90 L438 90 Q452 90 458 104 L470 138 L388 138 Z" fill="#0d2a3a" stroke="#f5b800" stroke-width="1.5" opacity="0.9"/>
+            <!-- Windscreen glare -->
+            <path d="M398 96 L428 96 L436 120 L404 120 Z" fill="rgba(255,255,255,0.04)"/>
+            <!-- Side windows (cargo) -->
+            <rect x="30"  y="92" width="70" height="52" rx="4" fill="#0d2a3a" stroke="#222" stroke-width="1"/>
+            <rect x="110" y="92" width="70" height="52" rx="4" fill="#0d2a3a" stroke="#222" stroke-width="1"/>
+            <!-- Side panel lines -->
+            <line x1="190" y1="88" x2="190" y2="228" stroke="#242424" stroke-width="1.5"/>
+            <line x1="380" y1="88" x2="380" y2="228" stroke="#242424" stroke-width="1.5"/>
+            <!-- Rear door lines -->
+            <line x1="285" y1="88" x2="285" y2="228" stroke="#2a2a2a" stroke-width="1"/>
+            <!-- Amber stripe -->
+            <rect x="20" y="155" width="420" height="5" fill="#f5b800" opacity="0.85"/>
+            <rect x="380" y="155" width="100" height="5" fill="#f5b800" opacity="0.85"/>
+            <!-- Headlights -->
+            <rect x="472" y="108" width="22" height="14" rx="3" fill="#f5b800"/>
+            <rect x="472" y="108" width="22" height="14" rx="3" fill="url(#headlight-glow)" opacity="0.8"/>
+            <!-- Tail lights -->
+            <rect x="20" y="108" width="12" height="22" rx="3" fill="#cc2200"/>
+            <rect x="20" y="138" width="12" height="14" rx="3" fill="#ff3300" opacity="0.7"/>
+            <!-- Wheels -->
+            <circle cx="100"  cy="228" r="30" fill="#111" stroke="#2a2a2a" stroke-width="2"/>
+            <circle cx="100"  cy="228" r="18" fill="#0d0d0d" stroke="#333" stroke-width="2"/>
+            <circle cx="100"  cy="228" r="6"  fill="#f5b800"/>
+            <circle cx="390"  cy="228" r="30" fill="#111" stroke="#2a2a2a" stroke-width="2"/>
+            <circle cx="390"  cy="228" r="18" fill="#0d0d0d" stroke="#333" stroke-width="2"/>
+            <circle cx="390"  cy="228" r="6"  fill="#f5b800"/>
+            <circle cx="450"  cy="228" r="25" fill="#111" stroke="#2a2a2a" stroke-width="2"/>
+            <circle cx="450"  cy="228" r="14" fill="#0d0d0d" stroke="#333" stroke-width="2"/>
+            <circle cx="450"  cy="228" r="5"  fill="#f5b800"/>
+            <!-- Bumper -->
+            <rect x="466" y="210" width="24" height="18" rx="4" fill="#252525" stroke="#2a2a2a" stroke-width="1"/>
+            <!-- Door handle -->
+            <rect x="430" y="180" width="18" height="4" rx="2" fill="#333"/>
+            <!-- Logo on side panel -->
+            <text x="230" y="142" font-family="'Barlow Condensed', sans-serif" font-weight="900" font-size="22" fill="#f5b800" text-anchor="middle" letter-spacing="3">TAXI XL</text>
+            <text x="230" y="163" font-family="'Barlow Condensed', sans-serif" font-weight="600" font-size="11" fill="#555" text-anchor="middle" letter-spacing="4">LONDON · UK · EU</text>
+            <!-- 14m³ badge on side -->
+            <rect x="310" y="96" width="60" height="30" rx="5" fill="rgba(245,184,0,0.12)" stroke="rgba(245,184,0,0.3)" stroke-width="1"/>
+            <text x="340" y="116" font-family="'Barlow Condensed', sans-serif" font-weight="900" font-size="14" fill="#f5b800" text-anchor="middle">14 m³</text>
+            <defs>
+              <radialGradient id="headlight-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f5b800" stop-opacity="1"/>
+                <stop offset="100%" stop-color="#f5b800" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COVERAGE ═══ -->
+<section id="coverage">
+  <div class="container">
+    <div class="coverage-inner">
+      <div>
+        <p class="section-label" data-i18n="coverage_label">Where We Go</p>
+        <h2 class="section-title" data-i18n="coverage_title">Coverage<br>London · UK · EU</h2>
+        <p class="section-sub" data-i18n="coverage_sub">Based in London, we cover all major UK cities and operate regular EU routes to Poland, France, Ukraine and beyond.</p>
+
+        <div class="coverage-list">
+          <div class="coverage-item">
+            <span class="coverage-check">→</span>
+            <div class="coverage-text">
+              <strong data-i18n="cov1_title">London & Greater London</strong>
+              <span data-i18n="cov1_sub">All boroughs, Heathrow, Gatwick, Stansted, City Airport</span>
+            </div>
+          </div>
+          <div class="coverage-item">
+            <span class="coverage-check">→</span>
+            <div class="coverage-text">
+              <strong data-i18n="cov2_title">UK Nationwide</strong>
+              <span data-i18n="cov2_sub">Manchester · Birmingham · Leeds · Edinburgh · Cardiff · Glasgow</span>
+            </div>
+          </div>
+          <div class="coverage-item">
+            <span class="coverage-check">→</span>
+            <div class="coverage-text">
+              <strong data-i18n="cov3_title">EU Routes</strong>
+              <span data-i18n="cov3_sub">Paris · Warsaw · Kyiv · Amsterdam · Brussels · Berlin</span>
+            </div>
+          </div>
+          <div class="coverage-item">
+            <span class="coverage-check">→</span>
+            <div class="coverage-text">
+              <strong data-i18n="cov4_title">Ukraine Connections</strong>
+              <span data-i18n="cov4_sub">Regular routes supporting the Ukrainian community in the UK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coverage-map">
+        <div class="map-title" data-i18n="map_title">Route Overview</div>
+        <div class="map-route">
+          <div class="map-city">
+            <div class="map-dot"></div>
+            <div>
+              <div class="map-city-name">🇬🇧 London</div>
+              <div class="map-city-sub" data-i18n="map_base">Base · Heathrow · Gatwick</div>
+            </div>
+          </div>
+          <div class="map-line"></div>
+          <div class="map-city">
+            <div class="map-dot"></div>
+            <div>
+              <div class="map-city-name">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Manchester</div>
+              <div class="map-city-sub" data-i18n="map_man">North England coverage</div>
+            </div>
+          </div>
+          <div class="map-line"></div>
+          <div class="map-city">
+            <div class="map-dot"></div>
+            <div>
+              <div class="map-city-name">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Birmingham</div>
+              <div class="map-city-sub" data-i18n="map_bham">Midlands hub</div>
+            </div>
+          </div>
+          <div class="map-line"></div>
+          <div class="map-city">
+            <div class="map-dot muted"></div>
+            <div>
+              <div class="map-city-name">🇫🇷 Paris</div>
+              <div class="map-city-sub" data-i18n="map_paris">Channel Tunnel · EU route</div>
+            </div>
+          </div>
+          <div class="map-line"></div>
+          <div class="map-city">
+            <div class="map-dot muted"></div>
+            <div>
+              <div class="map-city-name">🇵🇱 Warsaw</div>
+              <div class="map-city-sub" data-i18n="map_warsaw">Central Europe delivery</div>
+            </div>
+          </div>
+          <div class="map-line"></div>
+          <div class="map-city">
+            <div class="map-dot muted"></div>
+            <div>
+              <div class="map-city-name">🇺🇦 Kyiv</div>
+              <div class="map-city-sub" data-i18n="map_kyiv">Ukraine route available</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOK / CONTACT ═══ -->
+<section id="book">
+  <div class="container">
+    <div class="book-card">
+      <p class="book-label" data-i18n="book_label">Book a Ride</p>
+      <h2 class="book-title" data-i18n="book_title">Ready to Go?<br>Call Us Now.</h2>
+      <p class="book-sub" data-i18n="book_sub">Available 24 hours a day, 7 days a week. We speak Ukrainian & English.</p>
+
+      <a href="tel:+447724638140" class="book-phone">+44 7724 638 140</a>
+
+      <div class="book-actions">
+        <a href="tel:+447724638140" class="btn-primary">📞 <span data-i18n="cta_call">Call Now</span></a>
+        <a href="https://wa.me/447724638140" class="btn-ghost" target="_blank" rel="noopener">
+          <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+
+      <div class="trust-badges">
+        <div class="trust-badge"><span class="check">✅</span> <span data-i18n="trust_1">24/7 Available</span></div>
+        <div class="trust-badge"><span class="check">✅</span> <span data-i18n="trust_2">Bilingual UK / UA</span></div>
+        <div class="trust-badge"><span class="check">✅</span> <span data-i18n="trust_3">XL Vehicle 14 m³</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">
+      <span class="logo-mark">🚕 TAXI XL</span>
+      <span class="logo-city">London · UK · EU</span>
+    </a>
+
+    <div class="footer-info">
+      <a href="tel:+447724638140">+44 7724 638 140</a><br>
+      <span data-i18n="footer_coverage">London · UK · EU · 24/7</span>
+    </div>
+
+    <div class="footer-copy">
+      &copy; 2025 Taxi XL · Transfer · Removals<br>
+      <span data-i18n="footer_rights">All rights reserved</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ─── I18N ─── */
+  const i18n = {
+    en: {
+      nav_services:   'Services',
+      nav_coverage:   'Coverage',
+      nav_book:       'Book',
+      nav_contact:    'Contact',
+      nav_cta:        'Call Now',
+      hero_badge:     '24/7 · London · UK · EU',
+      hero_h2:        'TRANSFER',
+      hero_h3:        'REMOVALS',
+      hero_spec_vol:  '14 m³',
+      hero_spec_len:  '4.3 m length',
+      stat_1:         '24/7 Availability',
+      stat_2:         'London / UK / EU',
+      stat_3:         'XL Vehicle 14m³',
+      services_label: 'What We Do',
+      services_title: 'Our Services',
+      services_sub:   'Professional transport solutions — from airport transfers to full cargo removals across UK & EU.',
+      s1_sub:         'Transfer & Taxi XL',
+      s1_title:       'Airport · City · Long Distance',
+      s1_desc:        'Comfortable XL taxi for airport runs, city transfers and long-distance routes across the UK. Fixed prices, meet & greet, 24/7 availability.',
+      s1_tag:         'Available 24/7',
+      s2_sub:         'Personal Items Transport',
+      s2_title:       'Safe & Careful Handling',
+      s2_desc:        'Safe and careful transportation of personal belongings — furniture, luggage, household items. Our XL vehicle fits everything you need to move.',
+      s2_tag:         '14 m³ Capacity',
+      s3_sub:         'Cargo Removals',
+      s3_title:       'UK & EU Cargo Transport',
+      s3_desc:        'Full cargo transport with our 14m³ / 4.3m vehicle. Domestic UK removals and European routes — London to Warsaw, Paris, Kyiv and beyond.',
+      s3_tag:         '4.3 m · 14 m³',
+      s4_sub:         'Driver Hire',
+      s4_title:       'Driver Hire Service',
+      s4_desc:        'Experienced bilingual driver available for hire — business trips, personal errands, courier runs or dedicated day hire across London and UK.',
+      s4_tag:         'UK / EU Licensed',
+      vehicle_label:  'Our Fleet',
+      vehicle_title:  'XL Vehicle Specifications',
+      vehicle_sub:    'A powerful, spacious vehicle engineered for both comfortable passenger transport and heavy-duty cargo removals.',
+      spec_vol:       'Cargo Volume',
+      spec_len:       'Load Length',
+      spec_uk:        'London / UK',
+      spec_uk_sub:    'Full UK Coverage',
+      spec_eu:        'EU Routes',
+      spec_eu_sub:    'European Deliveries',
+      coverage_label: 'Where We Go',
+      coverage_title: 'Coverage\nLondon · UK · EU',
+      coverage_sub:   'Based in London, we cover all major UK cities and operate regular EU routes to Poland, France, Ukraine and beyond.',
+      cov1_title:     'London & Greater London',
+      cov1_sub:       'All boroughs, Heathrow, Gatwick, Stansted, City Airport',
+      cov2_title:     'UK Nationwide',
+      cov2_sub:       'Manchester · Birmingham · Leeds · Edinburgh · Cardiff · Glasgow',
+      cov3_title:     'EU Routes',
+      cov3_sub:       'Paris · Warsaw · Kyiv · Amsterdam · Brussels · Berlin',
+      cov4_title:     'Ukraine Connections',
+      cov4_sub:       'Regular routes supporting the Ukrainian community in the UK',
+      map_title:      'Route Overview',
+      map_base:       'Base · Heathrow · Gatwick',
+      map_man:        'North England coverage',
+      map_bham:       'Midlands hub',
+      map_paris:      'Channel Tunnel · EU route',
+      map_warsaw:     'Central Europe delivery',
+      map_kyiv:       'Ukraine route available',
+      book_label:     'Book a Ride',
+      book_title:     'Ready to Go?\nCall Us Now.',
+      book_sub:       'Available 24 hours a day, 7 days a week. We speak Ukrainian & English.',
+      cta_call:       'Call Now',
+      trust_1:        '24/7 Available',
+      trust_2:        'Bilingual UK / UA',
+      trust_3:        'XL Vehicle 14 m³',
+      footer_coverage:'London · UK · EU · 24/7',
+      footer_rights:  'All rights reserved',
+    },
+    ua: {
+      nav_services:   'Послуги',
+      nav_coverage:   'Маршрути',
+      nav_book:       'Замовити',
+      nav_contact:    'Контакт',
+      nav_cta:        'Зателефонувати',
+      hero_badge:     '24/7 · Лондон · UK · EU',
+      hero_h2:        'ТРАНСФЕР',
+      hero_h3:        'ПЕРЕВЕЗЕННЯ',
+      hero_spec_vol:  '14 м³',
+      hero_spec_len:  'довжина 4.3 м',
+      stat_1:         'Доступно 24/7',
+      stat_2:         'Лондон / UK / EU',
+      stat_3:         'XL Авто 14 м³',
+      services_label: 'Що ми робимо',
+      services_title: 'Наші Послуги',
+      services_sub:   'Професійні транспортні рішення — від трансферів в аеропорт до повноцінних вантажних перевезень по UK та EU.',
+      s1_sub:         'Трансфер та Таксі XL',
+      s1_title:       'Аеропорт · Місто · Далекі маршрути',
+      s1_desc:        'Комфортне XL таксі для поїздок в аеропорт, міських трансферів та далеких маршрутів по всьому UK. Фіксовані ціни, зустріч, цілодобово.',
+      s1_tag:         'Доступно 24/7',
+      s2_sub:         'Перевезення особистих речей',
+      s2_title:       'Безпечне та дбайливе перевезення',
+      s2_desc:        'Безпечне та дбайливе транспортування особистих речей — меблі, багаж, побутові речі. Наше XL авто вміщує все необхідне.',
+      s2_tag:         'Місткість 14 м³',
+      s3_sub:         'Вантажні перевезення',
+      s3_title:       'Вантажі по UK та EU',
+      s3_desc:        'Повне вантажне транспортування на авто 14 м³ / 4.3 м. Переїзди по UK та євромаршрути — Лондон–Варшава, Париж, Київ та інші.',
+      s3_tag:         '4.3 м · 14 м³',
+      s4_sub:         'Послуги водія',
+      s4_title:       'Найм водія',
+      s4_desc:        'Досвідчений двомовний водій для ділових поїздок, особистих справ, кур\'єрських доставок або цілодобового найму по Лондону та UK.',
+      s4_tag:         'Ліцензія UK / EU',
+      vehicle_label:  'Наш Автопарк',
+      vehicle_title:  'Характеристики XL Авто',
+      vehicle_sub:    'Потужний та просторий автомобіль, створений як для комфортного перевезення пасажирів, так і для вантажних переїздів.',
+      spec_vol:       'Об\'єм кузова',
+      spec_len:       'Довжина завантаження',
+      spec_uk:        'Лондон / UK',
+      spec_uk_sub:    'Увесь UK',
+      spec_eu:        'Маршрути EU',
+      spec_eu_sub:    'Доставки по Європі',
+      coverage_label: 'Куди ми їдемо',
+      coverage_title: 'Покриття\nЛондон · UK · EU',
+      coverage_sub:   'Базуємося в Лондоні, охоплюємо всі великі міста UK та регулярні євромаршрути до Польщі, Франції, України та інших країн.',
+      cov1_title:     'Лондон та Великий Лондон',
+      cov1_sub:       'Всі райони, Хітроу, Гатвік, Стенстед, Сіті Ейрпорт',
+      cov2_title:     'По всьому UK',
+      cov2_sub:       'Манчестер · Бірмінгем · Лідс · Единбург · Кардіфф · Глазго',
+      cov3_title:     'Маршрути EU',
+      cov3_sub:       'Париж · Варшава · Київ · Амстердам · Брюссель · Берлін',
+      cov4_title:     'Зв\'язок з Україною',
+      cov4_sub:       'Регулярні маршрути для підтримки українців у Великобританії',
+      map_title:      'Огляд маршрутів',
+      map_base:       'База · Хітроу · Гатвік',
+      map_man:        'Північ Англії',
+      map_bham:       'Мідлендс',
+      map_paris:      'Тунель під Ла-Маншем · EU',
+      map_warsaw:     'Центральна Європа',
+      map_kyiv:       'Маршрут в Україну',
+      book_label:     'Замовити поїздку',
+      book_title:     'Готові їхати?\nТелефонуйте зараз.',
+      book_sub:       'Доступні цілодобово, 7 днів на тиждень. Говоримо українською та англійською.',
+      cta_call:       'Зателефонувати',
+      trust_1:        'Доступно 24/7',
+      trust_2:        'Двомовно UK / UA',
+      trust_3:        'XL Авто 14 м³',
+      footer_coverage:'Лондон · UK · EU · 24/7',
+      footer_rights:  'Всі права захищені',
+    }
+  };
+
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (i18n[lang][key] !== undefined) el.textContent = i18n[lang][key];
+    });
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ua').classList.toggle('active', lang === 'ua');
+  }
+
+  /* ─── MOBILE MENU ─── */
+  function toggleMenu() {
+    const links = document.getElementById('nav-links');
+    links.classList.toggle('open');
+  }
+
+  /* Close mobile menu on link click */
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('nav-links').classList.remove('open');
+    });
+  });
+
+  /* ─── NAV SCROLL SHADOW ─── */
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('main-nav');
+    nav.style.borderBottomColor = window.scrollY > 20 ? 'rgba(245,184,0,0.12)' : 'rgba(255,255,255,0.07)';
+  });
+</script>
+</body>
+</html>
